@@ -37,8 +37,11 @@ final class SwitchClient {
         return send("GET", "/v1/transactions/" + txnId, null);
     }
 
-    Response list() {
-        return send("GET", "/v1/transactions?limit=500", null);
+    static final int PAGE = 500;
+
+    /** One page, newest first. The switch caps a page at 500. */
+    Response list(int offset) {
+        return send("GET", "/v1/transactions?limit=" + PAGE + "&offset=" + offset, null);
     }
 
     Response reverse(String txnId) {

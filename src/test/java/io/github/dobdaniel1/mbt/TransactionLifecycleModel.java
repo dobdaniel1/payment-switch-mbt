@@ -255,10 +255,16 @@ public class TransactionLifecycleModel extends ExecutionContext implements Trans
     }
 
     private void verifyEverything() {
-        SwitchClient.Response r = sw.list();
-        assertEquals(200, r.status());
+        // Long walks create more transactions than one page holds, so read every page.
         Map<String, JsonNode> actual = new HashMap<>();
-        r.body().forEach(t -> actual.put(t.path("id").asText(), t));
+        for (int offset = 0; ; offset += SwitchClient.PAGE) {
+            SwitchClient.Response page = sw.list(offset);
+            assertEquals(200, page.status(), "listing transactions from " + offset);
+            page.body().forEach(t -> actual.put(t.path("id").asText(), t));
+            if (page.body().size() < SwitchClient.PAGE) {
+                break;
+            }
+        }
 
         List<Executable> checks = new ArrayList<>();
         checks.add(() -> assertEquals(expected.txns.keySet(), actual.keySet(), "transactions on the switch"));
