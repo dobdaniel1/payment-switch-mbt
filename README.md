@@ -110,7 +110,7 @@ Walk the model:
 mvn test                                  # both walks
 mvn test -Dmbt.walkLength=20000           # a longer random walk
 mvn test -Dmbt.seed=7                     # replay a seed
-mvn test -Dswitch.url=http://other-host:8000
+mvn test -Dswitch.url=http://other-host:8000 -Dswitch.operatorKey=...
 ```
 
 Each run resets the switch's data first.

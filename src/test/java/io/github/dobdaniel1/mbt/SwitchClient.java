@@ -24,6 +24,8 @@ final class SwitchClient {
             .connectTimeout(Duration.ofSeconds(5))
             .build();
     private final String baseUrl;
+    // The operator key may act for any terminal.
+    private final String authorization = "Bearer " + System.getProperty("operatorKey", "local-operator-key");
 
     SwitchClient(String baseUrl) {
         this.baseUrl = baseUrl.replaceAll("/+$", "");
@@ -76,6 +78,7 @@ final class SwitchClient {
             HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + path))
                     .timeout(Duration.ofSeconds(10))
                     .header("Content-Type", "application/json")
+                    .header("Authorization", authorization)
                     .method(method, publisher)
                     .build();
             HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());

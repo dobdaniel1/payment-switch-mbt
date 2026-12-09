@@ -63,7 +63,7 @@ public class TransactionLifecycleModel extends ExecutionContext implements Trans
     @Override
     public void e_Start() {
         log("e_Start reset switch, all hosts up");
-        assertEquals(204, sw.reset().status(), "reset failed; is ENABLE_ADMIN on?");
+        assertEquals(204, sw.reset().status(), "reset failed; is ENABLE_ADMIN on and the operator key right?");
         setHost("host-a", "up");
         setHost("host-c", "up");
     }
