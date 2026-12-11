@@ -14,6 +14,7 @@ import org.graphwalker.core.generator.RandomPath;
 import org.graphwalker.core.generator.SingletonRandomGenerator;
 import org.graphwalker.java.test.Result;
 import org.graphwalker.java.test.TestBuilder;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInfo;
 
@@ -25,11 +26,13 @@ class TransactionLifecycleTest {
     private final SwitchClient client = new SwitchClient(System.getProperty("baseUrl", "http://localhost:8000"));
 
     @Test
+    @DisplayName("Check that a random walk covering every transition at least once matches the expected switch at every step")
     void everyTransitionAtLeastOnce(TestInfo info) throws IOException {
         walk(new RandomPath(new EdgeCoverage(100)), info);
     }
 
     @Test
+    @DisplayName("Check that a long seeded random walk (2000 steps by default) matches the expected switch at every step")
     void longRandomWalk(TestInfo info) throws IOException {
         walk(new RandomPath(new Length(Long.getLong("walkLength", 2000))), info);
     }

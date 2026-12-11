@@ -62,8 +62,8 @@ Each step is checked twice. Edges (actions) check the API response. Vertices (st
 
 | Test | Generator | Typical run |
 |---|---|---|
-| `everyTransitionAtLeastOnce` | `random(edge_coverage(100))` | 200 to 2,500 actions until all 45 transitions are taken |
-| `longRandomWalk` | `random(length(2000))` | about 1,000 actions and 120 to 130 transactions |
+| Check that a random walk covering every transition at least once matches the expected switch at every step (`everyTransitionAtLeastOnce`) | `random(edge_coverage(100))` | 200 to 2,500 actions until all 45 transitions are taken |
+| Check that a long seeded random walk (2000 steps by default) matches the expected switch at every step (`longRandomWalk`) | `random(length(2000))` | about 1,000 actions and 120 to 130 transactions |
 
 CI walks 2,000 steps on every push and 20,000 every night. GraphWalker's coverage report for each run is uploaded as an artifact.
 

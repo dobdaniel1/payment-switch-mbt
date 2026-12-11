@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.StreamSupport;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /** The published page must show every transition and must not build from an unworded model. */
@@ -20,6 +21,7 @@ class ModelPageTest {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     @Test
+    @DisplayName("Check that the model page shows every state and transition")
     void pageShowsEveryTransition() throws IOException {
         String html = Files.readString(ModelPage.write(Path.of("target/site/index.html")));
         JsonNode edges = JSON.readTree(ModelPage.MODEL.toFile()).path("models").get(0).path("edges");
@@ -29,6 +31,7 @@ class ModelPageTest {
     }
 
     @Test
+    @DisplayName("Check that the model page build fails when a condition has no wording")
     void refusesAConditionWithoutWording() throws IOException {
         JsonNode model = JSON.readTree(ModelPage.MODEL.toFile());
         ((ObjectNode) model.path("models").get(0).path("edges").get(1)).put("guard", "hostA == 'maybe'");
@@ -37,6 +40,7 @@ class ModelPageTest {
     }
 
     @Test
+    @DisplayName("Check that the model page build fails when a state has no wording")
     void refusesAStateWithoutWording() throws IOException {
         JsonNode text = text();
         ((ObjectNode) text.path("states")).remove("v_Settled");
